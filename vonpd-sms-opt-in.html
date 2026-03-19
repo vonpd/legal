@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Von P&D Inc — SMS Messaging Terms & Opt-In Disclosure</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --slate: #3d4f6f;
+    --accent: #e8a530;
+    --accent-soft: #f5d78e;
+    --warm-white: #faf8f4;
+    --card-bg: #ffffff;
+    --border: #e2ddd5;
+    --text: #2c3e50;
+    --text-light: #6b7a8d;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* — Header Bar — */
+  header {
+    background: var(--navy);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(26,39,68,0.15);
+  }
+
+  .logo {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+
+  .logo span {
+    color: var(--accent);
+  }
+
+  /* — Hero — */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, #2a3d66 100%);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      120deg,
+      transparent,
+      transparent 60px,
+      rgba(232,165,48,0.03) 60px,
+      rgba(232,165,48,0.03) 61px
+    );
+  }
+
+  .hero h1 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: #fff;
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    position: relative;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  /* — Main Content — */
+  main {
+    max-width: 720px;
+    margin: -1.5rem auto 3rem;
+    padding: 0 1.25rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 2.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .card h2 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--accent-soft);
+  }
+
+  .card p {
+    margin-bottom: 0.85rem;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  .card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0;
+  }
+
+  .card ul li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+
+  /* — Highlight Box — */
+  .highlight {
+    background: linear-gradient(135deg, #fdf6e7 0%, #fef9f0 100%);
+    border: 1px solid var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .highlight p {
+    font-size: 0.92rem;
+    color: var(--slate);
+  }
+
+  /* — Opt-Out Box — */
+  .opt-out-box {
+    background: #f4f6f9;
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    margin-top: 1rem;
+  }
+
+  .opt-out-box code {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 2px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* — Footer — */
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem 2.5rem;
+    border-top: 1px solid var(--border);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  footer p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  footer a {
+    color: var(--slate);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* — Responsive — */
+  @media (max-width: 600px) {
+    .card { padding: 1.5rem 1.25rem; }
+    main { padding: 0 0.75rem; }
+    .hero { padding: 2.5rem 1.25rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Von <span>P&D</span> Inc</div>
+</header>
+
+<section class="hero">
+  <div class="badge">Internal Employee Communications</div>
+  <h1>SMS Messaging Terms &amp; Opt-In Disclosure</h1>
+  <p>Work schedule and time-off notifications for Von P&D drivers</p>
+</section>
+
+<main>
+
+  <div class="card">
+    <h2>Program Description</h2>
+    <p>Von P&amp;D Inc uses SMS text messaging to communicate work-related information to its drivers. Messages are strictly limited to operational purposes, including:</p>
+    <ul>
+      <li>Weekly schedule notifications and updates</li>
+      <li>Route assignments and changes</li>
+      <li>Time-off request confirmations and approvals</li>
+      <li>Other work-schedule-related communications</li>
+    </ul>
+    <p>This messaging program is exclusively for current Von P&D employees. There is no public sign-up or self-enrollment.</p>
+  </div>
+
+  <div class="card">
+    <h2>Consent &amp; Opt-In Process</h2>
+    <p>Drivers are added to the Von P&amp;D Inc scheduling system by authorized company dispatchers during the employee onboarding process. At the time of entry, the driver provides verbal consent to receive text messages from Von P&amp;D Inc related to their work schedule and time-off requests.</p>
+
+    <div class="highlight">
+      <p><strong>Only phone numbers entered by authorized Von P&amp;D Inc dispatchers receive messages.</strong> Consent is obtained directly from the driver before any messages are sent. All recipients are verified current employees of Von P&amp;D Inc.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Message Frequency &amp; Rates</h2>
+    <p>Message frequency varies depending on schedule changes and operational needs. Drivers can typically expect to receive between 1 and 10 messages per week.</p>
+    <p><strong>Message and data rates may apply.</strong> Please contact your wireless carrier for details about your messaging plan.</p>
+  </div>
+
+  <div class="card">
+    <h2>Opt-Out &amp; Help</h2>
+    <p>Participation in this SMS program is voluntary. Drivers may opt out at any time.</p>
+
+    <div class="opt-out-box">
+      <p>To <strong>stop</strong> receiving messages, reply with any of the following keywords to any message from Von P&amp;D Inc:</p>
+      <p style="margin-top:0.6rem;">
+        <code>STOP</code> <code>STOPALL</code> <code>UNSUBSCRIBE</code> <code>CANCEL</code> <code>END</code> <code>QUIT</code> <code>OPTOUT</code> <code>REVOKE</code>
+      </p>
+      <p style="margin-top:0.75rem;">For <strong>help</strong> or questions, reply <code>HELP</code> or <code>INFO</code> to any message, or contact us at the information listed below.</p>
+    </div>
+
+    <p style="margin-top:1rem;">After opting out, you will receive a one-time confirmation message. No further messages will be sent unless you re-enroll through your dispatcher.</p>
+  </div>
+
+  <div class="card">
+    <h2>Privacy</h2>
+    <p>Von P&amp;D Inc respects your privacy. Phone numbers collected for this program are used solely for work-related scheduling communications. We do not sell, rent, or share your phone number with third parties for marketing purposes.</p>
+    <p>For questions about how your information is handled, please contact Von P&amp;D Inc directly or review our <a href="https://vonpd.github.io/legal/privacy-policy.html" style="color:var(--slate);">Privacy Policy</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Contact Information</h2>
+    <p>If you have any questions about this SMS messaging program, please contact:</p>
+    <p><strong>Von P&amp;D Inc</strong><br>
+    2501 Chatham Rd, Springfield, IL 62704<br>
+    Phone: <a href="tel:3092587463" style="color:var(--slate);">309-258-7463</a><br>
+    Email: <a href="mailto:owner@vonpd.com" style="color:var(--slate);">owner@vonpd.com</a></p>
+  </div>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Von P&D Inc. All rights reserved.<br>
+  <a href="https://vonpd.github.io/legal/privacy-policy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="https://vonpd.github.io/legal/terms-of-service.html">Terms of Service</a></p>
+  <p style="margin-top:0.75rem; font-size:0.78rem;">Last updated: March 2026</p>
+</footer>
+
+</body>
+</html>
